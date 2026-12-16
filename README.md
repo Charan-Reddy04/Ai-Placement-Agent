@@ -31,59 +31,6 @@ CampusPilot features an advanced **soft neumorphic and glassmorphic** user inter
 | **Vibrant Highlight (Sky)** | `#38BDF8` | Status indicators, hover states, charts |
 | **Corner Radius** | `rounded-2xl` (16px) & `rounded-3xl` (24px) | Modern soft geometric curves |
 
----
-
-## 🏛️ System Architecture
-
-```mermaid
-flowchart TD
-    subgraph Frontend["React 18 + Vite + Tailwind CSS"]
-        LP[Single /login]
-        SP[Student Portal - 5 Views]
-        AP[Admin Portal - 7 Views]
-        UIComp[Glassmorphic Components & Recharts]
-    end
-
-    subgraph Backend["Node.js / Express REST API (:5000)"]
-        AuthM[JWT & RBAC Middleware]
-        EligM[Eligibility & Shortlist Engine]
-        SchedM[Conflict Detection Engine]
-        NotifM[Multi-Channel Notification Service]
-        AnalM[Analytics Aggregation & CSV Stream]
-        AIAgent[Agent Orchestrator & Tool Registry]
-    end
-
-    subgraph Intelligence["Groq SDK / Deterministic Fallback"]
-        LLM[LLaMA 3.3 70B Versatile]
-        Tools[Agent Backend Tools]
-        HITL[Human-in-the-Loop Approval Queue]
-    end
-
-    subgraph Storage["MongoDB 8.2 Database (:27017)"]
-        Users[(Users & Students)]
-        Jobs[(Companies & Jobs)]
-        Apps[(Applications - Compound Index)]
-        Sched[(Interviews, Panels, Venues)]
-        Tasks[(AgentTasks & ActivityLogs)]
-        Notifs[(Notifications)]
-    end
-
-    LP --> AuthM
-    SP --> AuthM
-    AP --> AuthM
-    AuthM --> EligM & SchedM & NotifM & AnalM & AIAgent
-    AIAgent --> LLM
-    AIAgent --> Tools
-    Tools --> HITL
-    HITL --> Tasks
-    EligM --> Jobs & Apps
-    SchedM --> Sched
-    NotifM --> Notifs
-    AnalM --> Apps & Jobs
-```
-
----
-
 ## 📑 Portals & Core Modules
 
 ### 1. Student Portal (`/student/*`)
