@@ -143,18 +143,6 @@ c:\CSE\Hackathon/
 
 ---
 
-## 🔑 Seeded Demo Credentials
-
-| Role | Email | Password | Details |
-| :--- | :--- | :--- | :--- |
-| **Placement Administrator** | `admin.placement@campus.edu` | `Password@123` | Full access to all 7 Admin Portal modules & AI Agent |
-| **Student (CSE)** | `rahul.verma@campus.edu` | `Password@123` | CGPA 8.7, Full Stack, 2 Active Applications |
-| **Student (CSE - Cloud)** | `sneha.patel@campus.edu` | `Password@123` | CGPA 9.2, Cloud & Distributed Systems |
-| **Student (IT)** | `aarav.sharma@campus.edu` | `Password@123` | CGPA 7.9, DevOps & Python Developer |
-| **Student (ECE)** | `rohan.d@campus.edu` | `Password@123` | CGPA 8.1, Embedded Systems & IoT |
-| **Student (Data Science)** | `pooja.nair@campus.edu` | `Password@123` | CGPA 9.0, Machine Learning & Analytics |
-
----
 
 ## 🚀 Quickstart & Setup Guide
 
