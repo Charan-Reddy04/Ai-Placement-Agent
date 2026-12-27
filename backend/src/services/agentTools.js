@@ -5,7 +5,7 @@ import { Application } from '../models/Application.js';
 import { Panel } from '../models/Panel.js';
 import { Venue } from '../models/Venue.js';
 import { evaluateEligibility } from '../controllers/jobController.js';
-import { callGroqChat, hasLiveGroqKey } from './groqService.js';
+import { callGeminiChat, hasLiveGeminiKey } from './geminiService.js';
 
 export const agentTools = {
   // 1. Check Deterministic Eligibility Tool
@@ -72,7 +72,7 @@ export const agentTools = {
     // Gate 2: Real LLM Semantic Skill Competency Evaluation
     let scoredCandidates = [];
     try {
-      if (hasLiveGroqKey() && eligibleStudents.length > 0) {
+      if (hasLiveGeminiKey() && eligibleStudents.length > 0) {
         const aiResult = await agentTools.matchCandidateSkillsWithAI({
           job,
           candidates: eligibleStudents.slice(0, 15),
@@ -106,7 +106,7 @@ export const agentTools = {
       console.warn('[shortlistCandidates] Real LLM matching warning:', llmErr.message);
     }
 
-    // Baseline fallback only if Groq was unreachable
+    // Baseline fallback only if Gemini was unreachable
     if (scoredCandidates.length === 0) {
       scoredCandidates = eligibleStudents.map((student) => {
         const sSkills = (student.skills || []).map((s) => s.toLowerCase().trim());
@@ -157,11 +157,11 @@ export const agentTools = {
       return { success: false, message: 'Empty job description text provided.' };
     }
 
-    if (!hasLiveGroqKey()) {
+    if (!hasLiveGeminiKey()) {
       return {
         success: false,
         message:
-          'No active Groq API key configured. Please set GROQ_API_KEY in backend/.env to enable Real LLM extraction.',
+          'No active Gemini API key configured. Please set GEMINI_API_KEY in backend/.env to enable Real LLM extraction.',
       };
     }
 
@@ -191,7 +191,7 @@ Return a valid JSON object matching exactly this schema:
 }`;
 
     try {
-      const llmRes = await callGroqChat({
+      const llmRes = await callGeminiChat({
         messages: [
           {
             role: 'system',
@@ -209,7 +209,7 @@ Return a valid JSON object matching exactly this schema:
         return {
           success: false,
           message:
-            'The Real LLM was unable to generate an extraction. Please verify your Groq API limits.',
+            'The Real LLM was unable to generate an extraction. Please verify your Gemini API limits.',
         };
       }
 
@@ -255,7 +255,7 @@ Return a valid JSON object matching exactly this schema:
             ? parsed.rounds
             : ['Online Assessment', 'Technical Round 1', 'HR Discussion'],
         description: parsed.description || text.slice(0, 300) + '...',
-        extractionEngine: 'Groq LLM',
+        extractionEngine: 'Gemini LLM',
       };
     } catch (err) {
       console.error('[analyzeJobDescription] Pure LLM extraction failed:', err.message);
@@ -357,10 +357,10 @@ Return a valid JSON object matching exactly this schema:
       return { success: false, message: 'Target job opening not found for AI matching.' };
     }
 
-    if (!hasLiveGroqKey()) {
+    if (!hasLiveGeminiKey()) {
       return {
         success: false,
-        message: 'No active Groq API key found. AI Skill Matching requires an active Real LLM.',
+        message: 'No active Gemini API key found. AI Skill Matching requires an active Real LLM.',
       };
     }
 
@@ -421,7 +421,7 @@ Return a valid JSON object matching exactly this schema:
 }`;
 
     try {
-      const llmRes = await callGroqChat({
+      const llmRes = await callGeminiChat({
         messages: [
           { role: 'system', content: systemPrompt },
           {
@@ -448,7 +448,7 @@ Return a valid JSON object matching exactly this schema:
         companyName: targetJob.companyName,
         totalEvaluated: matches.length,
         matches,
-        extractionEngine: 'Groq LLM',
+        extractionEngine: 'Gemini LLM',
       };
     } catch (err) {
       console.error('[matchCandidateSkillsWithAI] Failed:', err.message);

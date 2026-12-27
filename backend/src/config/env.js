@@ -15,8 +15,8 @@ export const env = {
   JWT_SECRET: process.env.JWT_SECRET || 'campuspilot_dev_secret_key_change_in_production',
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '',
   CLIENT_URL: process.env.CLIENT_URL || 'http://localhost:5173',
-  GROQ_API_KEY: process.env.GROQ_API_KEY || '',
-  GROQ_MODEL: process.env.GROQ_MODEL || 'qwen/qwen3.8-27b',
+  GEMINI_API_KEY: process.env.GEMINI_API_KEY || '',
+  GEMINI_MODEL: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
 };
 
 export default env;

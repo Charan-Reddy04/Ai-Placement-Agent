@@ -6,7 +6,7 @@ import { Interview } from '../models/Interview.js';
 import { Notification } from '../models/Notification.js';
 import { ActivityLog } from '../models/ActivityLog.js';
 import { agentTools } from './agentTools.js';
-import { callGroqChat, hasLiveGroqKey } from './groqService.js';
+import { callGeminiChat, hasLiveGeminiKey } from './geminiService.js';
 
 export const agentOrchestrator = {
   // 1. Admin Natural Language Orchestration Engine
@@ -20,9 +20,9 @@ export const agentOrchestrator = {
       Student.countDocuments(),
     ]);
 
-    // Check if Groq LLM is available for natural language understanding
+    // Check if Gemini LLM is available for natural language understanding
     let llmResponse = null;
-    if (hasLiveGroqKey()) {
+    if (hasLiveGeminiKey()) {
       const systemPrompt = `You are CampusPilot AI Placement Agent, an autonomous operations engine for university placement cells.
 You assist placement administrators by coordinating recruitment drives, checking deterministic student eligibility, generating shortlist recommendations, and structuring interview timetables.
 Available tools:
@@ -37,7 +37,7 @@ Total Registered Students: ${totalStudents}.
 
 Respond in clear, professional markdown. If proposing state-changing operations (shortlisting, scheduling, publishing, broadcasting), clearly state that human admin approval is required before execution.`;
 
-      llmResponse = await callGroqChat({
+      llmResponse = await callGeminiChat({
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: trimmedReq },
@@ -535,8 +535,8 @@ ${toolResult.preferredSkills?.length > 0 ? `- **Preferred Skills:** ${toolResult
     // Retrieve active jobs
     const activeJobs = await Job.find({ status: 'Open' }).limit(5);
 
-    // Call Groq LLM with authenticated student context if available
-    if (hasLiveGroqKey()) {
+    // Call Gemini LLM with authenticated student context if available
+    if (hasLiveGeminiKey()) {
       const systemPrompt = `You are CampusPilot AI Career Coach, a personalized placement advisor assisting ${studentUser.name}.
 Student Placement Profile:
 - Branch: ${student.branch}
@@ -556,7 +556,7 @@ Guidelines:
 - Recommend concrete technical projects and coding topics (e.g., LeetCode patterns, system design, Docker, REST APIs).
 - Strictly protect student confidentiality: only reference permitted context.`;
 
-      const response = await callGroqChat({
+      const response = await callGeminiChat({
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: message },
@@ -580,7 +580,7 @@ Guidelines:
 
     return {
       success: false,
-      message: 'AI Career Coach requires an active Real LLM connection. Please verify your Groq API key.',
+      message: 'AI Career Coach requires an active Real LLM connection. Please verify your Gemini API key.',
     };
   },
 };
